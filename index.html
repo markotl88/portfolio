@@ -74,7 +74,8 @@
   .dm-cols p{margin:0 0 14px}
   .shots{display:flex;gap:14px;overflow-x:auto;padding:26px 2px 12px;margin:6px 0 10px;scroll-snap-type:x mandatory;
     scrollbar-width:thin}
-  .shots img{height:440px;width:auto;border-radius:22px;flex:none;scroll-snap-align:start;
+  .shots picture{display:block;flex:none;scroll-snap-align:start}
+  .shots img{display:block;height:440px;width:auto;border-radius:18px;
     border:1px solid var(--line);background:var(--tag)}
   @media (max-width:560px){ .shots img{height:360px} }
 
@@ -146,7 +147,7 @@
 
       <article class="feature dm">
         <div class="app-head">
-          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d4/76/54/d47654a3-0039-b7b0-6a17-3ebad7244103/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="Daško i Mlađa app icon">
+          <img src="screenshots/web/app-icon.png" alt="Daško i Mlađa app icon" width="72" height="72">
           <div>
             <h3>Daško i Mlađa</h3>
             <p class="sub">iPhone · iPad · Mac · CarPlay. Android version in development.</p>
@@ -170,22 +171,21 @@
             <ul>
               <li>One playback engine shared by the app, CarPlay and the lock screen</li>
               <li>Seamless switch from stream to downloaded file mid-episode</li>
-              <li>iCloud sync of bookmarks and listening position (SwiftData + CloudKit)</li>
+              <li>iCloud sync of bookmarks, categories and listening position (SwiftData + CloudKit)</li>
               <li>Firebase backend that turns the show's RSS feed into a clean, paginated API</li>
               <li>Serbian &amp; English localization, privacy-first analytics</li>
             </ul>
           </div>
         </div>
-        <div class="shots">
-          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7a/ae/78/7aae7882-59dc-478e-9dac-b4325f2589da/mzl.bbdecgtx.png/600x1300bb.png" alt="Daško i Mlađa iPhone screenshot 1" loading="lazy">
-          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d1/bd/8b/d1bd8bea-f28f-b57d-ab60-53210b03cc13/mzl.lgumfipf.png/600x1300bb.png" alt="Daško i Mlađa iPhone screenshot 2" loading="lazy">
-          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/32/5b/ac/325bac0b-6298-38ac-c5ed-99581a95fcdf/mzl.nxwlhgsy.png/600x1300bb.png" alt="Daško i Mlađa iPhone screenshot 3" loading="lazy">
-          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c1/c0/26/c1c026a6-bb7e-cbbd-5be4-9b6ff085c71c/mzl.ozmtqwxw.png/600x1300bb.png" alt="Daško i Mlađa iPhone screenshot 4" loading="lazy">
-          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4c/7e/62/4c7e6255-370e-8fa9-4682-eb8a29010f34/mzl.csrwoosj.png/600x1300bb.png" alt="Daško i Mlađa iPhone screenshot 5" loading="lazy">
-          <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bf/af/98/bfaf98c2-79ba-adec-58dd-7e211b32a892/mzl.ncaxhzgx.png/600x1300bb.png" alt="Daško i Mlađa iPhone screenshot 6" loading="lazy">
+        <div class="shots" role="region" aria-label="Daško i Mlađa app screenshots" tabindex="0">
+          <picture><source srcset="screenshots/web/01-live-radio.webp" type="image/webp"><img src="screenshots/web/01-live-radio.jpg" alt="Live radio and recent episodes" width="660" height="1434" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="screenshots/web/02-shows.webp" type="image/webp"><img src="screenshots/web/02-shows.jpg" alt="Browse the podcast shows" width="660" height="1434" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="screenshots/web/03-player.webp" type="image/webp"><img src="screenshots/web/03-player.jpg" alt="Full-screen episode player" width="660" height="1434" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="screenshots/web/04-episodes.webp" type="image/webp"><img src="screenshots/web/04-episodes.jpg" alt="Episode archive with music filters" width="660" height="1434" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="screenshots/web/05-support.webp" type="image/webp"><img src="screenshots/web/05-support.jpg" alt="Support Daško i Mlađa" width="660" height="1434" loading="lazy" decoding="async"></picture>
         </div>
         <ul class="tags">
-          <li>Swift</li><li>SwiftUI</li><li>SwiftData + CloudKit</li><li>AVFoundation</li><li>CarPlay</li><li>Firebase Cloud Functions</li><li>Kotlin · Compose · Media3</li>
+          <li>Swift</li><li>SwiftUI</li><li>SwiftData + CloudKit</li><li>AVFoundation</li><li>CarPlay</li><li>Firebase Cloud Functions</li><li>Kotlin · Jetpack Compose · Media3</li>
         </ul>
         <div class="actions">
           <a class="btn primary" href="https://apps.apple.com/app/id1236441495" target="_blank" rel="noopener">View on the App Store</a>

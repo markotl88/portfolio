@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Daško i Mlađa: utisci testera</title>
+<style>
+  :root{--bg:#fbfaf8;--fg:#16181d;--muted:#5d6370;--line:#e6e3de;--card:#fff;--accent:#3f86ad;--ok:#2fb36b;--err:#c0392b}
+  @media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#eceae6;--muted:#9aa0ab;--line:#262a31;--card:#171a1f;--accent:#7fb8d8}}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--fg);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+  .head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .head img{width:56px;height:56px;border-radius:13px}
+  h1{font-size:21px;margin:0;letter-spacing:-.01em}
+  .head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+  p.intro{margin:0 0 22px;color:var(--muted);font-size:15px}
+  .about{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:12px;padding:14px 16px;margin:0 0 22px;font-size:14px}
+  .about p{margin:6px 0 0;color:var(--muted)}
+  label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+  .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+  input[type=email]{width:100%;font:inherit;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+  input[type=email]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  fieldset{border:0;padding:0;margin:20px 0 0}
+  legend{font-weight:600;font-size:14px;margin-bottom:8px;padding:0}
+  .seg{display:flex;gap:8px}
+  .seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+  .seg input{accent-color:var(--accent)}
+  .seg label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;font-size:13.5px;color:var(--muted)}
+  .consent input{margin-top:3px;accent-color:var(--accent)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  button{margin-top:22px;width:100%;font:inherit;font-weight:600;padding:12px;border:0;border-radius:10px;background:var(--fg);color:var(--bg);cursor:pointer}
+  button[disabled]{opacity:.55;cursor:default}
+  .msg{margin:16px 0 0;font-size:14.5px;display:none}
+  .msg.err{display:block;color:var(--err)}
+  .done{display:none;text-align:center;padding:10px 0}
+  .done .tick{width:52px;height:52px;border-radius:50%;background:var(--ok);color:#fff;font-size:28px;line-height:52px;margin:0 auto 14px}
+  .done h2{margin:0 0 8px;font-size:20px}
+  .done p{margin:0;color:var(--muted)}
+  .foot{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);text-align:center}
+  .foot a{color:var(--accent);font-weight:600;text-decoration:none}
+  textarea,input[type=text]{width:100%;font:inherit;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+  textarea{min-height:140px;resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .row{margin-top:18px}
+  .opt{font-weight:400;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="head">
+    <img src="/screenshots/web/app-icon.png" alt="">
+    <div><h1>Daško i Mlađa</h1><p>Utisci testera</p></div>
+  </div>
+
+  <form id="f" novalidate>
+    <p class="intro">Hvala što testiraš! Javi šta ne radi, šta bi promenio ili šta ti se dopada. Svaka poruka pomaže.</p>
+
+    <fieldset style="margin:0">
+      <legend>O čemu pišeš?</legend>
+      <div class="seg">
+        <label><input type="radio" name="kind" value="bug" checked> Greška</label>
+        <label><input type="radio" name="kind" value="idea"> Predlog</label>
+        <label><input type="radio" name="kind" value="praise"> Pohvala</label>
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <label class="f" for="message">Poruka</label>
+      <textarea id="message" name="message" maxlength="4000" required placeholder="Npr. kad pustim epizodu pa zaključam telefon, zvuk stane posle par minuta."></textarea>
+      <p class="hint" id="hint">Ako je greška: šta si radio, šta se desilo, i da li se ponavlja.</p>
+    </div>
+
+    <div class="row">
+      <label class="f" for="device">Telefon <span class="opt">(opciono)</span></label>
+      <input id="device" name="device" type="text" maxlength="100" autocomplete="off" placeholder="Npr. Samsung Galaxy A54">
+    </div>
+
+    <div class="row">
+      <label class="f" for="email">Imejl <span class="opt">(opciono, ako želiš odgovor)</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="ime@gmail.com">
+    </div>
+
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <button type="submit" id="btn">Pošalji</button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <div class="tick">✓</div>
+    <h2>Hvala, stiglo je!</h2>
+    <p>Pročitaću sve. <a href="" id="again" style="color:var(--accent);font-weight:600;text-decoration:none">Pošalji još jednu poruku</a></p>
+  </div>
+
+  <p class="foot">Nisi još tester? <a href="../">Prijavi se za testiranje →</a></p>
+</main>
+
+<script>
+  // URL of the Firebase Cloud Function (AlarmFirebaseCloudFunctions/functions/testers.js)
+  const ENDPOINT = "https://us-central1-dasko-i-mladja.cloudfunctions.net/testerFeedback";
+
+  const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('btn');
+  const hint = document.getElementById('hint');
+  const hints = {
+    bug: 'Ako je greška: šta si radio, šta se desilo, i da li se ponavlja.',
+    idea: 'Šta bi dodao ili promenio, i zašto bi ti to koristilo.',
+    praise: 'Šta ti se najviše dopada?'
+  };
+  f.kind.forEach(r => r.addEventListener('change', () => { hint.textContent = hints[f.kind.value]; }));
+
+  function fail(t){ msg.textContent = t; msg.className = 'msg err'; }
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.className = 'msg';
+    const message = f.message.value.trim();
+    const email = f.email.value.trim();
+    if (!message) return fail('Napiši poruku.');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Proveri imejl adresu ili ostavi polje prazno.');
+    btn.disabled = true; btn.textContent = 'Šaljem…';
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ kind: f.kind.value, message, device: f.device.value.trim(), email, website: f.website.value })
+      });
+      if (!r.ok) throw new Error(r.status);
+      f.style.display = 'none';
+      document.getElementById('done').style.display = 'block';
+    } catch (err) {
+      fail('Nešto nije u redu. Pokušaj ponovo za par minuta.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Pošalji';
+    }
+  });
+
+  document.getElementById('again').addEventListener('click', e => {
+    e.preventDefault();
+    f.message.value = '';
+    document.getElementById('done').style.display = 'none';
+    f.style.display = 'block';
+    f.message.focus();
+  });
+</script>
+</body>
+</html>

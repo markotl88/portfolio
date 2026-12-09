@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Daško i Mlađa: zatvoreno testiranje</title>
 <style>
-  :root{--bg:#fbfaf8;--fg:#16181d;--muted:#5d6370;--line:#e6e3de;--card:#fff;--accent:#e2502b;--ok:#2fb36b;--err:#c0392b}
-  @media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#eceae6;--muted:#9aa0ab;--line:#262a31;--card:#171a1f;--accent:#ff7a52}}
+  :root{--bg:#fbfaf8;--fg:#16181d;--muted:#5d6370;--line:#e6e3de;--card:#fff;--accent:#3f86ad;--ok:#2fb36b;--err:#c0392b}
+  @media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#eceae6;--muted:#9aa0ab;--line:#262a31;--card:#171a1f;--accent:#7fb8d8}}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--fg);
     font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
@@ -18,6 +18,8 @@
   h1{font-size:21px;margin:0;letter-spacing:-.01em}
   .head p{margin:2px 0 0;color:var(--muted);font-size:14px}
   p.intro{margin:0 0 22px;color:var(--muted);font-size:15px}
+  .about{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:12px;padding:14px 16px;margin:0 0 22px;font-size:14px}
+  .about p{margin:6px 0 0;color:var(--muted)}
   label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
   .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
   input[type=email]{width:100%;font:inherit;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
@@ -39,6 +41,8 @@
   .done .tick{width:52px;height:52px;border-radius:50%;background:var(--ok);color:#fff;font-size:28px;line-height:52px;margin:0 auto 14px}
   .done h2{margin:0 0 8px;font-size:20px}
   .done p{margin:0;color:var(--muted)}
+  .foot{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);text-align:center}
+  .foot a{color:var(--accent);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
@@ -49,7 +53,13 @@
   </div>
 
   <form id="f" novalidate>
-    <p class="intro">Hvala što želiš da probaš novu verziju pre svih! Nova Android verzija je u zatvorenom testiranju. Treba mi samo imejl tvog Google naloga.</p>
+    <p class="intro">Hvala! Prijavom za „Closed testing" pomažeš da aplikacija stigne na Google Play.</p>
+
+    <div class="about">
+      <b>Šta je zatvoreno testiranje?</b>
+      <p>Google traži da nova aplikacija pre objave prođe zatvoreno testiranje: najmanje 12 testera, 14 dana zaredom. Tek onda može na Google Play za sve.</p>
+      <p>Ti samo instaliraš aplikaciju preko linka koji ti stigne i ostaviš je na telefonu bar 14 dana. Ako primetiš grešku, javi.</p>
+    </div>
 
     <label class="f" for="email">Imejl adresa</label>
     <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="ime@gmail.com">
@@ -67,8 +77,10 @@
   <div class="done" id="done" role="status">
     <div class="tick">✓</div>
     <h2>Prijavljen si!</h2>
-    <p id="doneText">Dodaću te među testere i poslati ti link za preuzimanje sa Google Play-a. Može da potraje dan-dva.</p>
+    <p id="doneText">Bićeš dodat u testere i stići će ti link za preuzimanje aplikacije. Može da potraje dan-dva.</p>
   </div>
+
+  <p class="foot">Već testiraš? <a href="feedback/">Pošalji utisak ili prijavi grešku →</a></p>
 </main>
 
 <script>

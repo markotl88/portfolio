@@ -58,7 +58,7 @@
   </div>
 
   <form id="f" novalidate>
-    <p class="intro">Hvala što testiraš! Javi šta ne radi, šta bi promenio ili šta ti se dopada. Svaka poruka pomaže.</p>
+    <p class="intro">Hvala što testiraš! Javi šta ne radi, šta bi promenio/la ili šta ti se dopada. Svaka poruka pomaže.</p>
 
     <fieldset style="margin:0">
       <legend>O čemu pišeš?</legend>
@@ -72,7 +72,7 @@
     <div class="row">
       <label class="f" for="message">Poruka</label>
       <textarea id="message" name="message" maxlength="4000" required placeholder="Npr. kad pustim epizodu pa zaključam telefon, zvuk stane posle par minuta."></textarea>
-      <p class="hint" id="hint">Ako je greška: šta si radio, šta se desilo, i da li se ponavlja.</p>
+      <p class="hint" id="hint">Ako je greška: šta si radio/la, šta se desilo, i da li se ponavlja.</p>
     </div>
 
     <div class="row">
@@ -107,8 +107,8 @@
   const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('btn');
   const hint = document.getElementById('hint');
   const hints = {
-    bug: 'Ako je greška: šta si radio, šta se desilo, i da li se ponavlja.',
-    idea: 'Šta bi dodao ili promenio, i zašto bi ti to koristilo.',
+    bug: 'Ako je greška: šta si radio/la, šta se desilo, i da li se ponavlja.',
+    idea: 'Šta bi dodao/la ili promenio/la, i zašto bi ti to koristilo.',
     praise: 'Šta ti se najviše dopada?'
   };
   f.kind.forEach(r => r.addEventListener('change', () => { hint.textContent = hints[f.kind.value]; }));

@@ -20,6 +20,10 @@
   p.intro{margin:0 0 22px;color:var(--muted);font-size:15px}
   .about{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:12px;padding:14px 16px;margin:0 0 22px;font-size:14px}
   .about p{margin:6px 0 0;color:var(--muted)}
+  .shots{display:flex;gap:10px;overflow-x:auto;margin:0 -30px 22px;padding:2px 30px 10px;scroll-snap-type:x mandatory;scroll-padding:0 30px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots img{height:300px;width:auto;aspect-ratio:600/1161;border-radius:16px;flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--bg)}
+  .shots-cap{font-size:12.5px;color:var(--muted);margin:-14px 0 20px;text-align:center}
   label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
   .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
   input[type=email]{width:100%;font:inherit;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
@@ -54,6 +58,15 @@
 
   <form id="f" novalidate>
     <p class="intro">Hvala! Prijavom za „Closed testing" pomažeš da aplikacija stigne na Google Play.</p>
+
+    <div class="shots" aria-label="Izgled aplikacije">
+      <img src="shots/01-bookmark.webp" alt="Zabeleži pesmu ili preporuku jednim dodirom, i dok slušaš radio uživo" width="155" height="300" loading="lazy">
+      <img src="shots/02-radio.webp" alt="Radio uživo i najnovije epizode" width="155" height="300" loading="lazy">
+      <img src="shots/03-emisije.webp" alt="Sve emisije i ceo arhiv" width="155" height="300" loading="lazy">
+      <img src="shots/04-player.webp" alt="Plejer sa preskakanjem od 15 sekundi i preuzimanjem" width="155" height="300" loading="lazy">
+      <img src="shots/05-podrzi.webp" alt="Podrška emisiji: Patreon, PayPal, uplata na račun" width="155" height="300" loading="lazy">
+    </div>
+    <p class="shots-cap">Prevuci za još →</p>
 
     <div class="about">
       <b>Šta je zatvoreno testiranje?</b>

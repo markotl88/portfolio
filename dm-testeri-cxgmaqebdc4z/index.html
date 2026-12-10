@@ -18,12 +18,20 @@
   h1{font-size:21px;margin:0;letter-spacing:-.01em}
   .head p{margin:2px 0 0;color:var(--muted);font-size:14px}
   p.intro{margin:0 0 22px;color:var(--muted);font-size:15px}
-  .about{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:12px;padding:14px 16px;margin:0 0 22px;font-size:14px}
+  .about{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:12px;padding:14px 16px;margin:18px 0 0;font-size:14px}
   .about p{margin:6px 0 0;color:var(--muted)}
-  .shots{display:flex;gap:10px;overflow-x:auto;margin:0 -30px 22px;padding:2px 30px 10px;scroll-snap-type:x mandatory;scroll-padding:0 30px;scrollbar-width:none}
-  .shots::-webkit-scrollbar{display:none}
-  .shots img{height:300px;width:auto;aspect-ratio:600/1161;border-radius:16px;flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--bg)}
-  .shots-cap{font-size:12.5px;color:var(--muted);margin:-14px 0 20px;text-align:center}
+  .gallery{position:relative;margin:26px -30px 0}
+  .shots{display:flex;gap:10px;overflow-x:auto;padding:2px 30px 12px;scroll-snap-type:x mandatory;scroll-padding:0 30px;
+    scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--line) transparent;cursor:grab}
+  .shots.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .shots img{height:300px;width:auto;aspect-ratio:600/1161;border-radius:16px;flex:none;scroll-snap-align:start;
+    border:1px solid var(--line);background:var(--bg);user-select:none;-webkit-user-drag:none}
+  .nav{position:absolute;top:calc(50% - 26px);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);font-size:24px;line-height:1;cursor:pointer;display:none;
+    box-shadow:0 4px 14px -6px rgba(0,0,0,.3);z-index:1}
+  .nav.prev{left:12px} .nav.next{right:12px}
+  .nav[disabled]{opacity:0;pointer-events:none}
+  @media (hover:hover) and (pointer:fine){ .nav{display:block} }
   label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
   .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
   input[type=email]{width:100%;font:inherit;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
@@ -59,20 +67,7 @@
   <form id="f" novalidate>
     <p class="intro">Hvala! Prijavom za „Closed testing" pomažeš da aplikacija stigne na Google Play.</p>
 
-    <div class="shots" aria-label="Izgled aplikacije">
-      <img src="shots/01-bookmark.webp" alt="Zabeleži pesmu ili preporuku jednim dodirom, i dok slušaš radio uživo" width="155" height="300" loading="lazy">
-      <img src="shots/02-radio.webp" alt="Radio uživo i najnovije epizode" width="155" height="300" loading="lazy">
-      <img src="shots/03-emisije.webp" alt="Sve emisije i ceo arhiv" width="155" height="300" loading="lazy">
-      <img src="shots/04-player.webp" alt="Plejer sa preskakanjem od 15 sekundi i preuzimanjem" width="155" height="300" loading="lazy">
-      <img src="shots/05-podrzi.webp" alt="Podrška emisiji: Patreon, PayPal, uplata na račun" width="155" height="300" loading="lazy">
-    </div>
-    <p class="shots-cap">Prevuci za još →</p>
 
-    <div class="about">
-      <b>Šta je zatvoreno testiranje?</b>
-      <p>Google traži da nova aplikacija pre objave prođe zatvoreno testiranje: najmanje 12 testera, 14 dana zaredom. Tek onda može na Google Play za sve.</p>
-      <p>Ti samo instaliraš aplikaciju preko linka koji ti stigne i ostaviš je na telefonu bar 14 dana. Ako primetiš grešku, javi.</p>
-    </div>
 
     <label class="f" for="email">Imejl adresa</label>
     <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="ime@gmail.com">
@@ -91,6 +86,25 @@
     <div class="tick">✓</div>
     <h2>Prijavljen/a si!</h2>
     <p id="doneText">Bićeš dodat/a među testere i stići će ti link za preuzimanje aplikacije. Može da potraje dan-dva.</p>
+  </div>
+
+
+  <div class="gallery">
+    <button type="button" class="nav prev" aria-label="Prethodni">‹</button>
+    <div class="shots" id="shots" aria-label="Izgled aplikacije">
+      <img src="shots/01-bookmark.webp" alt="Zabeleži pesmu ili preporuku jednim dodirom, i dok slušaš radio uživo" width="155" height="300" loading="lazy">
+      <img src="shots/02-radio.webp" alt="Radio uživo i najnovije epizode" width="155" height="300" loading="lazy">
+      <img src="shots/03-emisije.webp" alt="Sve emisije i ceo arhiv" width="155" height="300" loading="lazy">
+      <img src="shots/04-player.webp" alt="Plejer sa preskakanjem od 15 sekundi i preuzimanjem" width="155" height="300" loading="lazy">
+      <img src="shots/05-podrzi.webp" alt="Podrška emisiji: Patreon, PayPal, uplata na račun" width="155" height="300" loading="lazy">
+    </div>
+    <button type="button" class="nav next" aria-label="Sledeći">›</button>
+  </div>
+
+  <div class="about">
+      <b>Šta je zatvoreno testiranje?</b>
+      <p>Google traži da nova aplikacija pre objave prođe zatvoreno testiranje: najmanje 12 testera, 14 dana zaredom. Tek onda može na Google Play za sve.</p>
+      <p>Ti samo instaliraš aplikaciju preko linka koji ti stigne i ostaviš je na telefonu bar 14 dana. Ako primetiš grešku, javi.</p>
   </div>
 
   <p class="foot">Već testiraš? <a href="feedback/">Pošalji utisak ili prijavi grešku →</a></p>
@@ -124,6 +138,38 @@
       btn.disabled = false; btn.textContent = 'Prijavi me';
     }
   });
+  // Screenshot strip: arrows, mouse-wheel and drag for desktop browsers
+  (() => {
+    const strip = document.getElementById('shots');
+    const prev = document.querySelector('.nav.prev'), next = document.querySelector('.nav.next');
+    const step = () => strip.querySelector('img').getBoundingClientRect().width + 10;
+    const update = () => {
+      prev.disabled = strip.scrollLeft < 5;
+      next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 5;
+    };
+    prev.addEventListener('click', () => strip.scrollBy({left: -step() * 2}));
+    next.addEventListener('click', () => strip.scrollBy({left: step() * 2}));
+    strip.addEventListener('scroll', update, {passive: true});
+    window.addEventListener('resize', update);
+    strip.querySelectorAll('img').forEach(i => i.addEventListener('load', update));
+    update();
+    strip.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const atStart = strip.scrollLeft <= 0 && e.deltaY < 0;
+      const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1 && e.deltaY > 0;
+      if (atStart || atEnd) return;            // let the page scroll on
+      e.preventDefault();
+      strip.scrollLeft += e.deltaY;
+    }, {passive: false});
+    let x0 = null, left0 = 0;
+    strip.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;
+      x0 = e.clientX; left0 = strip.scrollLeft; strip.classList.add('drag'); strip.setPointerCapture(e.pointerId);
+    });
+    strip.addEventListener('pointermove', e => { if (x0 !== null) strip.scrollLeft = left0 - (e.clientX - x0); });
+    const end = () => { if (x0 === null) return; x0 = null; strip.classList.remove('drag'); };
+    strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', end);
+  })();
 </script>
 </body>
 </html>
